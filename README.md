@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RELIC_BASE
 
-## Getting Started
+A retro terminal-style storefront for buying and selling vintage cartridges.
 
-First, run the development server:
+![RELIC_BASE catalog](375-desktop.png)
+
+---
+
+## Stack
+
+- **Next.js 16** (App Router, React 19)
+- **TypeScript**
+- **RAWG API** — game metadata, cover art, genres
+- **Zustand** — cart state with localStorage persistence
+- **CSS Modules** — no CSS-in-JS, no utility framework
+
+## Design
+
+Amber phosphor terminal on near-black. Monospace throughout. Influenced by Ekşi Sözlük's density and Discogs' collector seriousness. No cards, no gradients, no rounded corners.
+
+WCAG AA compliant — all contrast ratios verified, touch targets ≥24px, full keyboard navigation.
+
+---
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create `.env.local` in the project root:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+RAWG_API_KEY=your_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Get a free key at [rawg.io/apidocs](https://rawg.io/apidocs).
 
-## Learn More
+```bash
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm build
+pnpm start
+```
