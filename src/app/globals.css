@@ -1,49 +1,164 @@
+/* RELIC_BASE — amber phosphor on near-black CRT */
+/* OKLCH color system, system mono, maximum density */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Surface */
+  --color-bg:           oklch(0.07 0.000 0);
+  --color-surface:      oklch(0.11 0.000 0);
+  --color-border:       oklch(0.18 0.000 0);
+  --color-border-dim:   oklch(0.13 0.000 0);
+
+  /* Text */
+  --color-ink:          oklch(0.88 0.008 47);
+  --color-muted:        oklch(0.60 0.005 47);
+  --color-subtle:       oklch(0.57 0.004 47);
+
+  /* Brand — amber phosphor */
+  --color-primary:        oklch(0.72 0.160 47);
+  --color-primary-dim:    oklch(0.62 0.130 47);
+  --color-primary-bright: oklch(0.84 0.155 47);
+
+  /* Accent — rust red */
+  --color-accent:     oklch(0.60 0.190 22);
+  --color-accent-dim: oklch(0.42 0.160 22);
+
+  /* Semantic */
+  --color-success:    oklch(0.62 0.160 142);
+
+  /* Typography */
+  --font-mono: Menlo, Consolas, 'Courier New', monospace;
+
+  /* Scale */
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 14px;
+  --text-md:   16px;
+  --text-lg:   20px;
+  --text-xl:   28px;
+
+  /* Leading */
+  --leading-tight: 1.3;
+  --leading-base:  1.5;
+
+  /* Tracking */
+  --tracking-wide:  0.08em;
+  --tracking-wider: 0.12em;
+
+  /* Spacing — 4px unit */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Motion */
+  --duration-instant: 80ms;
+  --duration-fast:    150ms;
+  --easing-snap: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index scale */
+  --z-sticky:         20;
+  --z-modal-backdrop: 30;
+  --z-modal:          40;
+  --z-toast:          50;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Reset ───────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   max-width: 100vw;
   overflow-x: hidden;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  min-height: 100dvh;
 }
 
 a {
-  color: inherit;
+  color: var(--color-primary);
   text-decoration: none;
+  transition: color var(--duration-instant) var(--easing-snap);
+}
+a:hover {
+  color: var(--color-primary-bright);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+:focus-visible {
+  outline: 2px solid var(--color-primary-bright);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+input, select, textarea {
+  font-family: var(--font-mono);
+}
+
+/* ─── Skip link ───────────────────────────────────────────────── */
+
+.skip-link {
+  position: absolute;
+  top: calc(-1 * var(--space-16));
+  left: var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-bg);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  z-index: var(--z-toast);
+  transition: top var(--duration-fast) var(--easing-snap);
+}
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* ─── Screen-reader only ─────────────────────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ─── Reduced motion ──────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

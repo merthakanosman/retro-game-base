@@ -1,0 +1,51 @@
+.btn {
+  border: none;
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  transition: background var(--duration-instant) var(--easing-snap),
+              color var(--duration-instant) var(--easing-snap);
+}
+
+/* Compact — used in listing table rows */
+.compact {
+  background: transparent;
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  padding: 0 var(--space-2);
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.compact:hover:not(:disabled) {
+  color: var(--color-primary-bright);
+}
+.compact.inCart {
+  color: var(--color-success);
+}
+
+/* Full — used on detail page */
+.full {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-6);
+  width: 100%;
+}
+.full:hover:not(:disabled) {
+  background: var(--color-primary-dim);
+}
+.full.inCart {
+  background: var(--color-surface);
+  color: var(--color-success);
+  border: 1px solid var(--color-border);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}

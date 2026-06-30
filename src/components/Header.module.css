@@ -1,0 +1,102 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  height: 100%;
+}
+
+.brand {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  transition: color var(--duration-instant) var(--easing-snap);
+}
+.brand:hover {
+  color: var(--color-primary-bright);
+}
+
+.searchForm {
+  flex: 1;
+  min-width: 0;
+}
+
+.searchInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  padding: var(--space-1) 0;
+  outline: none;
+  caret-color: transparent;
+  /* remove native search cancel button */
+  appearance: none;
+}
+.searchInput:focus {
+  border-bottom-color: var(--color-primary);
+}
+.searchInput::placeholder {
+  color: var(--color-subtle);
+}
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+.cartBtn {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0 var(--space-1);
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  transition: color var(--duration-instant) var(--easing-snap);
+}
+.cartBtn:hover {
+  color: var(--color-primary-bright);
+}
+
+/* Blinking cursor on brand — terminal tell */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.brand::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  margin-left: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand::after {
+    animation: none;
+    opacity: 1;
+  }
+}

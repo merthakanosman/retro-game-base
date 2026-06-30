@@ -1,0 +1,15 @@
+.badge {
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.nm     { color: var(--color-primary); }
+.vgplus { color: var(--color-ink); }
+.vg     { color: var(--color-muted); }
+.gplus  { color: var(--color-muted); }
+.g      { color: var(--color-subtle); }
+.fair   { color: var(--color-accent); }

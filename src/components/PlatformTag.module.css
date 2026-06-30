@@ -1,0 +1,14 @@
+.tag {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary-dim);
+  padding: 0 var(--space-1);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.7;
+  white-space: nowrap;
+  border-radius: 0;
+}
